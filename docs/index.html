@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nine open-source audio plugins</title>
+<meta name="description" content="Equaliser, dynamics, saturation and stereo tools for mixing and mastering. VST3, AU, LV2 and standalone. Open source, with every measurement published.">
+<meta property="og:title" content="Nine open-source audio plugins">
+<meta property="og:description" content="Equaliser, dynamics, saturation and stereo tools for mixing and mastering, with every measurement published.">
+<meta property="og:image" content="https://giorgoschr.github.io/plugins/images/equalizer.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%235ac8fa' stroke-width='2.5'/%3E%3Cpath d='M7 19c4 0 5-8 8-8s4 9 7 9 2-3 3-3' fill='none' stroke='%235ac8fa' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: Inter; src: url(fonts/Inter-Regular.ttf); font-weight: 400; font-display: swap; }
+@font-face { font-family: Inter; src: url(fonts/Inter-SemiBold.ttf); font-weight: 600; font-display: swap; }
+:root { color-scheme: dark; --back: #15181d; --well: #0d0f13; --raised: #20242b; --line: #ffffff1c; --text: #e9ecf2; --dim: #a3acbb; --accent: #5ac8fa; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--back); color: var(--text); font: 400 1.0625rem/1.6 Inter, system-ui, sans-serif; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: .25em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2 { font-weight: 600; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; margin: 0; }
+.wrap { width: min(100% - 2.5rem, 78rem); margin-inline: auto; }
+header { padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(2rem, 4vw, 3.5rem); }
+h1 { font-size: clamp(2.3rem, 5.6vw, 4.4rem); max-width: 16ch; }
+header p { max-width: 38rem; color: var(--dim); font-size: 1.2rem; margin: 1.5rem 0 0; }
+header .links { font-size: 1rem; color: var(--text); }
+nav { position: sticky; top: 0; z-index: 1; background: #15181df2; border-block: 1px solid var(--line); }
+nav ul { display: flex; gap: 1.6rem; margin: 0; padding: .9rem 0; list-style: none; overflow-x: auto; scrollbar-width: none; font-size: .95rem; }
+nav a { white-space: nowrap; text-decoration: none; }
+nav a::before { content: ""; display: inline-block; width: .55em; height: .55em; margin-right: .5em; border-radius: 50%; background: var(--accent); }
+article { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding: clamp(2.5rem, 6vw, 5rem) 0; }
+article + article { border-top: 1px solid var(--line); }
+.shot img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px var(--line), 0 24px 60px -20px #000; }
+article h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+article p { margin: .8rem 0; }
+article ul { margin: 1rem 0; padding: 0 0 0 1.1rem; color: var(--dim); }
+article li::marker { color: var(--accent); }
+.fact { color: var(--dim); font-size: .97rem; line-height: 1.45; }
+.fact strong { display: block; color: var(--accent); font-size: 1.7rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.links { display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; }
+.more { background: var(--well); border-top: 1px solid var(--line); padding: clamp(3rem, 7vw, 5.5rem) 0; }
+.more .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 3rem clamp(2rem, 6vw, 5rem); }
+.more h2 { font-size: 1.6rem; margin-bottom: 1rem; }
+.more p { color: var(--dim); max-width: 38rem; }
+pre { background: var(--raised); border-radius: 8px; padding: 1.1rem 1.25rem; overflow-x: auto; font: .88rem/1.7 ui-monospace, Menlo, Consolas, monospace; }
+footer { background: var(--well); color: var(--dim); font-size: .92rem; padding: 0 0 3rem; }
+@media (max-width: 60rem) { article { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Nine plugins for mixing and mastering</h1>
+  <p>Equalisers, dynamics, saturation and stereo tools as VST3, Audio Unit, LV2 and standalone. Open source, and every claim about the sound comes with its measurement.</p>
+  <p class="links"><a href="#build">Build them</a> <a href="https://github.com/GiorgosChr/plugins">View on GitHub</a></p>
+</header>
+<nav aria-label="Plugins"><ul class="wrap"><li><a href="#equalizer" style="--accent:#5ac8fa">Equalizer</a></li><li><a href="#dynamic-eq" style="--accent:#b79cff">Dynamic EQ</a></li><li><a href="#compressor" style="--accent:#ffb340">Compressor</a></li><li><a href="#multiband-compressor" style="--accent:#ff8f5e">Multiband Compressor</a></li><li><a href="#limiter" style="--accent:#4fe0c8">Limiter</a></li><li><a href="#gate" style="--accent:#7ee081">Gate</a></li><li><a href="#de-esser" style="--accent:#ff7eb6">De-Esser</a></li><li><a href="#saturation" style="--accent:#ff6b5e">Saturation</a></li><li><a href="#stereo-imager" style="--accent:#f5e663">Stereo Imager</a></li></ul></nav>
+<main>
+  <div class="wrap">
+    <article id="equalizer" style="--accent:#5ac8fa">
+      <a class="shot" href="https://github.com/GiorgosChr/equalizer-plugin"><img src="images/equalizer.png" width="2040" height="1240" loading="lazy" alt="Equalizer window with audio running"></a>
+      <div class="about">
+        <h2>Equalizer</h2>
+        <p>24-band parametric equaliser with zero-latency and linear-phase modes.</p>
+        <ul><li>24 bands: bell, low and high shelf, low and high cut, notch, band pass, tilt</li><li>Slopes from 6 to 96 dB/oct on cuts and shelves</li><li>Each band on stereo, left, right, mid or side</li><li>Zero-latency mode that follows the analogue curve up to Nyquist, without cramping</li><li>Three linear-phase modes</li></ul>
+        <p class="fact"><strong>0.33 dB</strong> largest deviation of a bell from its analogue curve at 96 kHz, 30 Hz to 10 kHz</p>
+        <p class="links"><a href="https://github.com/GiorgosChr/equalizer-plugin">Source</a> <a href="https://github.com/GiorgosChr/equalizer-plugin/blob/main/docs/manual.md">Manual</a> <a href="https://github.com/GiorgosChr/equalizer-plugin/blob/main/docs/dsp.md">DSP reference</a> <a href="https://github.com/GiorgosChr/equalizer-plugin/blob/main/docs/test-results.md">Measurements</a></p>
+      </div>
+    </article>
+    <article id="dynamic-eq" style="--accent:#b79cff">
+      <a class="shot" href="https://github.com/GiorgosChr/dynamic-eq-plugin"><img src="images/dynamic-eq.png" width="2120" height="1240" loading="lazy" alt="Dynamic EQ window with audio running"></a>
+      <div class="about">
+        <h2>Dynamic EQ</h2>
+        <p>12-band equaliser whose bands move with the signal.</p>
+        <ul><li>12 bands: bell, low and high shelf, plus static low and high cut</li><li>Each band has a static gain and a dynamic range that cuts or boosts</li><li>Threshold, ratio, attack and release per band</li><li>Stereo, left, right, mid or side per band</li><li>External sidechain</li></ul>
+        <p class="fact"><strong>2.0 %</strong> of one CPU core with all twelve bands moving</p>
+        <p class="links"><a href="https://github.com/GiorgosChr/dynamic-eq-plugin">Source</a> <a href="https://github.com/GiorgosChr/dynamic-eq-plugin/blob/main/docs/manual.md">Manual</a> <a href="https://github.com/GiorgosChr/dynamic-eq-plugin/blob/main/docs/dsp.md">DSP reference</a> <a href="https://github.com/GiorgosChr/dynamic-eq-plugin/blob/main/docs/test-results.md">Measurements</a></p>
+      </div>
+    </article>
+    <article id="compressor" style="--accent:#ffb340">
+      <a class="shot" href="https://github.com/GiorgosChr/compressor-plugin"><img src="images/compressor.png" width="2000" height="1280" loading="lazy" alt="Compressor window with audio running"></a>
+      <div class="about">
+        <h2>Compressor</h2>
+        <p>Compressor with eight characters, lookahead and sidechain filtering.</p>
+        <ul><li>Eight styles: Clean, Classic, Opto, Vocal, Master, Bus, Punch, Pump</li><li>Feed-forward and feedback detection</li><li>Knee, range, hold, automatic release</li><li>Lookahead up to 20 ms</li><li>Sidechain low and high cut, external sidechain, sidechain listening</li></ul>
+        <p class="fact"><strong>-123 dB</strong> THD+N of a 50 Hz tone under 13 dB of reduction, Clean style</p>
+        <p class="links"><a href="https://github.com/GiorgosChr/compressor-plugin">Source</a> <a href="https://github.com/GiorgosChr/compressor-plugin/blob/main/docs/manual.md">Manual</a> <a href="https://github.com/GiorgosChr/compressor-plugin/blob/main/docs/dsp.md">DSP reference</a> <a href="https://github.com/GiorgosChr/compressor-plugin/blob/main/docs/test-results.md">Measurements</a></p>
+      </div>
+    </article>
+    <article id="multiband-compressor" style="--accent:#ff8f5e">
+      <a class="shot" href="https://github.com/GiorgosChr/multiband-compressor-plugin"><img src="images/multiband-compressor.png" width="2160" height="1360" loading="lazy" alt="Multiband Compressor window with audio running"></a>
+      <div class="about">
+        <h2>Multiband Compressor</h2>
+        <p>Up to six bands of compression, expansion and upward compression.</p>
+        <ul><li>1 to 6 bands with draggable crossovers</li><li>Each band compresses, expands or compresses upward</li><li>Full controls per band: threshold, ratio, knee, range, attack, release, level</li><li>Minimum-phase crossovers without latency, or linear-phase crossovers</li><li>Lookahead, external sidechain, stereo link</li></ul>
+        <p class="fact"><strong>Exact null</strong> linear-phase bands add up to the delayed input</p>
+        <p class="links"><a href="https://github.com/GiorgosChr/multiband-compressor-plugin">Source</a> <a href="https://github.com/GiorgosChr/multiband-compressor-plugin/blob/main/docs/manual.md">Manual</a> <a href="https://github.com/GiorgosChr/multiband-compressor-plugin/blob/main/docs/dsp.md">DSP reference</a> <a href="https://github.com/GiorgosChr/multiband-compressor-plugin/blob/main/docs/test-results.md">Measurements</a></p>
+      </div>
+    </article>
+    <article id="limiter" style="--accent:#4fe0c8">
+      <a class="shot" href="https://github.com/GiorgosChr/limiter-plugin"><img src="images/limiter.png" width="1960" height="1240" loading="lazy" alt="Limiter window with audio running"></a>
+      <div class="about">
+        <h2>Limiter</h2>
+        <p>True-peak limiter with loudness metering.</p>
+        <ul><li>True-peak limiting measured on the reconstructed waveform</li><li>Never exceeds the ceiling on sample peaks, at any setting</li><li>Five release characters</li><li>Lookahead from 0.1 to 5 ms with constant latency</li><li>Loudness metering: integrated, short-term, momentary, range, true-peak maximum</li></ul>
+        <p class="fact"><strong>-0.96 dBTP</strong> highest true peak of white noise driven 12 dB into a -1 dBTP ceiling at 44.1 kHz</p>
+        <p class="links"><a href="https://github.com/GiorgosChr/limiter-plugin">Source</a> <a href="https://github.com/GiorgosChr/limiter-plugin/blob/main/docs/manual.md">Manual</a> <a href="https://github.com/GiorgosChr/limiter-plugin/blob/main/docs/dsp.md">DSP reference</a> <a href="https://github.com/GiorgosChr/limiter-plugin/blob/main/docs/test-results.md">Measurements</a></p>
+      </div>
+    </article>
+    <article id="gate" style="--accent:#7ee081">
+      <a class="shot" href="https://github.com/GiorgosChr/gate-plugin"><img src="images/gate.png" width="2000" height="1280" loading="lazy" alt="Gate window with audio running"></a>
+      <div class="about">
+        <h2>Gate</h2>
+        <p>Gate and expander with hysteresis, hold and lookahead.</p>
+        <ul><li>Five styles: Classic, Vocal, Drums, Guitar, Expander</li><li>Hysteresis against chattering</li><li>Lookahead up to 10 ms</li><li>Sidechain low and high cut, external sidechain, sidechain listening</li><li>Ratio from gentle expansion to a hard gate, adjustable range</li></ul>
+        <p class="fact"><strong>0.00 dB</strong> lost from the first 30 ms of a drum hit with lookahead</p>
+        <p class="links"><a href="https://github.com/GiorgosChr/gate-plugin">Source</a> <a href="https://github.com/GiorgosChr/gate-plugin/blob/main/docs/manual.md">Manual</a> <a href="https://github.com/GiorgosChr/gate-plugin/blob/main/docs/dsp.md">DSP reference</a> <a href="https://github.com/GiorgosChr/gate-plugin/blob/main/docs/test-results.md">Measurements</a></p>
+      </div>
+    </article>
+    <article id="de-esser" style="--accent:#ff7eb6">
+      <a class="shot" href="https://github.com/GiorgosChr/de-esser-plugin"><img src="images/de-esser.png" width="1920" height="1240" loading="lazy" alt="De-Esser window with audio running"></a>
+      <div class="about">
+        <h2>De-Esser</h2>
+        <p>De-esser that tells sibilants from bright vowels.</p>
+        <ul><li>Voice detection that weighs the band against the whole signal</li><li>A second detection mode for cymbals, guitars and mixes</li><li>Split-band processing with a dynamic high shelf, or wide-band</li><li>Lookahead up to 12 ms</li><li>Three speeds, range limit, stereo link</li></ul>
+        <p class="fact"><strong>-6.9 dB</strong> on sibilants, while vowels change by less than 0.05 dB</p>
+        <p class="links"><a href="https://github.com/GiorgosChr/de-esser-plugin">Source</a> <a href="https://github.com/GiorgosChr/de-esser-plugin/blob/main/docs/manual.md">Manual</a> <a href="https://github.com/GiorgosChr/de-esser-plugin/blob/main/docs/dsp.md">DSP reference</a> <a href="https://github.com/GiorgosChr/de-esser-plugin/blob/main/docs/test-results.md">Measurements</a></p>
+      </div>
+    </article>
+    <article id="saturation" style="--accent:#ff6b5e">
+      <a class="shot" href="https://github.com/GiorgosChr/saturation-plugin"><img src="images/saturation.png" width="2040" height="1280" loading="lazy" alt="Saturation window with audio running"></a>
+      <div class="about">
+        <h2>Saturation</h2>
+        <p>Multiband saturation in eight styles, with up to 16x oversampling.</p>
+        <ul><li>Tape, Tube, Transformer, Soft clip, Hard clip, Diode, Fold and Rectify</li><li>1 to 4 bands with draggable crossovers</li><li>Drive, dynamics, tone, mix and level per band</li><li>Automatic level compensation</li><li>Linear-phase oversampling up to 16x</li></ul>
+        <p class="fact"><strong>-133 dB</strong> strongest alias of a 7 kHz tone driven 18 dB into soft clip at 8x</p>
+        <p class="links"><a href="https://github.com/GiorgosChr/saturation-plugin">Source</a> <a href="https://github.com/GiorgosChr/saturation-plugin/blob/main/docs/manual.md">Manual</a> <a href="https://github.com/GiorgosChr/saturation-plugin/blob/main/docs/dsp.md">DSP reference</a> <a href="https://github.com/GiorgosChr/saturation-plugin/blob/main/docs/test-results.md">Measurements</a></p>
+      </div>
+    </article>
+    <article id="stereo-imager" style="--accent:#f5e663">
+      <a class="shot" href="https://github.com/GiorgosChr/stereo-imager-plugin"><img src="images/stereo-imager.png" width="2080" height="1240" loading="lazy" alt="Stereo Imager window with audio running"></a>
+      <div class="about">
+        <h2>Stereo Imager</h2>
+        <p>Multiband stereo width that never changes the mono sum.</p>
+        <ul><li>1 to 4 bands with draggable crossovers</li><li>Width from mono to 200 % per band</li><li>Stereoize: width from mono material, cancelling completely in mono</li><li>Bass mono with adjustable frequency</li><li>Rotation of the stereo image</li></ul>
+        <p class="fact"><strong>No change</strong> to the mono sum, whatever the width, stereoize or bass mono setting</p>
+        <p class="links"><a href="https://github.com/GiorgosChr/stereo-imager-plugin">Source</a> <a href="https://github.com/GiorgosChr/stereo-imager-plugin/blob/main/docs/manual.md">Manual</a> <a href="https://github.com/GiorgosChr/stereo-imager-plugin/blob/main/docs/dsp.md">DSP reference</a> <a href="https://github.com/GiorgosChr/stereo-imager-plugin/blob/main/docs/test-results.md">Measurements</a></p>
+      </div>
+    </article>
+  </div>
+  <section class="more">
+    <div class="wrap">
+      <div id="tested">
+        <h2>Tested like instruments</h2>
+        <p>1061 automated checks compare the plugins with theory and standards: frequency and phase response, distortion, aliasing, gain reduction, true peaks, loudness, latency. They run at 44.1 to 192 kHz with buffers from 1 to 2048 samples, and real recordings go through every preset.</p>
+        <p>All nine also pass pluginval at its strictest level and Apple's Audio Unit validation.</p>
+        <p><a href="https://github.com/GiorgosChr/plugins/blob/main/docs/validation.md">How validation works</a></p>
+      </div>
+      <div id="build">
+        <h2>Build</h2>
+        <p>With CMake 3.22 and a C++20 compiler:</p>
+<pre tabindex="0"><code>git clone https://github.com/GiorgosChr/plugins.git
+cd plugins
+git submodule update --init
+cmake -B build -DPC_COPY_PLUGINS=ON
+cmake --build build --config Release --parallel</code></pre>
+        <p>This installs the plugins into your user plugin folders. Each repository also builds alone.</p>
+      </div>
+      <div id="licence">
+        <h2>Licence</h2>
+        <p>The source is MIT. The plugins are made with JUCE, so compiled copies may be passed on under the AGPLv3, or under your own terms if you hold a JUCE licence. <a href="https://github.com/GiorgosChr/plugins/blob/main/THIRD_PARTY.md">Third-party notices</a></p>
+      </div>
+      <div id="shared">
+        <h2>Shared core</h2>
+        <p>Filters, detectors, oversampling, the interface and the test harness live in one JUCE module, <a href="https://github.com/GiorgosChr/plugin-core">plugin-core</a>, which you can use for plugins of your own.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">VST is a trademark of Steinberg Media Technologies GmbH. Audio Units is a trademark of Apple Inc. Typeface: Inter, SIL Open Font License.</div></footer>
+</body>
+</html>

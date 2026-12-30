@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.22)
+set(CMAKE_OSX_DEPLOYMENT_TARGET "12.0" CACHE STRING "")
+project(plugins LANGUAGES C CXX)
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
+
+# One JUCE and one plugin-core for the whole workspace; each plugin also builds on its own.
+enable_testing()
+add_subdirectory(libs/JUCE EXCLUDE_FROM_ALL)
+add_subdirectory(libs/plugin-core)
+file(GLOB plugin_dirs CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/plugins/*-plugin")
+foreach(dir IN LISTS plugin_dirs)
+    if(EXISTS "${dir}/CMakeLists.txt")
+        add_subdirectory("${dir}")
+    endif()
+endforeach()

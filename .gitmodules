@@ -1,0 +1,34 @@
+[submodule "libs/JUCE"]
+	path = libs/JUCE
+	url = https://github.com/juce-framework/JUCE.git
+	shallow = true
+[submodule "libs/plugin-core"]
+	path = libs/plugin-core
+	url = https://github.com/GiorgosChr/plugin-core.git
+[submodule "plugins/compressor-plugin"]
+	path = plugins/compressor-plugin
+	url = https://github.com/GiorgosChr/compressor-plugin.git
+[submodule "plugins/de-esser-plugin"]
+	path = plugins/de-esser-plugin
+	url = https://github.com/GiorgosChr/de-esser-plugin.git
+[submodule "plugins/dynamic-eq-plugin"]
+	path = plugins/dynamic-eq-plugin
+	url = https://github.com/GiorgosChr/dynamic-eq-plugin.git
+[submodule "plugins/equalizer-plugin"]
+	path = plugins/equalizer-plugin
+	url = https://github.com/GiorgosChr/equalizer-plugin.git
+[submodule "plugins/gate-plugin"]
+	path = plugins/gate-plugin
+	url = https://github.com/GiorgosChr/gate-plugin.git
+[submodule "plugins/limiter-plugin"]
+	path = plugins/limiter-plugin
+	url = https://github.com/GiorgosChr/limiter-plugin.git
+[submodule "plugins/multiband-compressor-plugin"]
+	path = plugins/multiband-compressor-plugin
+	url = https://github.com/GiorgosChr/multiband-compressor-plugin.git
+[submodule "plugins/saturation-plugin"]
+	path = plugins/saturation-plugin
+	url = https://github.com/GiorgosChr/saturation-plugin.git
+[submodule "plugins/stereo-imager-plugin"]
+	path = plugins/stereo-imager-plugin
+	url = https://github.com/GiorgosChr/stereo-imager-plugin.git
